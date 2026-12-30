@@ -4,6 +4,16 @@
 
 **公开范围**包括 [5 GHz 共存策略](src/org/rider/auroradrop/coex/CoexGate.java)、[策略测试](GateTest.java)，以及 v2.6.4 中实际使用的[单链路信道解析函数](sta_channel_single.sh)和[离线测试](test_widths.sh)。这里没有 APK、刷机包或完整协议栈。请先看[来源与许可边界](LICENSE.md)和[版本记录](CHANGELOG.md)。
 
+## 三个版本怎么选
+
+| 版本 | 适用场景 | 已知风险与测试边界 |
+| --- | --- | --- |
+| **v1.1 基础版** | 户外无路由器，基础 AirDrop 收发 | 传输时原 Wi-Fi 可能暂时中断 |
+| **v2.5.0 常规共存版** | 普通 2.4 / 5 GHz 单链路 Wi-Fi | 不保证 MLO、所有内核和不同小米互传版本兼容；升级后的 iPhone 双向收发未重新完成 |
+| **v2.6.4 MLO 实验版** | 双频合一 / MLO 路由器，临时单链路再恢复 | 自用机两轮切换恢复通过；真实 iPhone MLO 收发未复测，其他设备稳定性未知 |
+
+**低版本能稳定用就不必升级。同机型不代表同环境，安装或换版本后必须重启，各版本严禁叠加。** 需要 Root、匹配的 KernelSU/LSPosed 组件及小米互传；刷写、无线异常和系统重启等风险不可忽略。请先阅读完整的 **[版本区别、实测范围、安装及回退风险](CHANGELOG.md)**。
+
 ## 从源码运行
 
 ### 信道识别
@@ -37,4 +47,4 @@ Android 管理应用和 LSPosed 兼容层配合小米互传。KernelSU 模块负
 
 ## English
 
-Unofficial Xiaomi 14 Ultra experiment for sharing footage with iPhone users. This snapshot contains the 5 GHz coexistence policy, single-link channel parser and offline tests. Run `bash ./test_widths.sh`. No installable build is provided. End-to-end iPhone transfers in MLO mode remain unverified.
+Unofficial Xiaomi 14 Ultra experiment for sharing footage with iPhone users. This snapshot contains the 5 GHz coexistence policy, single-link channel parser and offline tests. Run `bash ./test_widths.sh`. No installable build is provided. v1.1 is the basic transfer experiment (Wi-Fi may drop), v2.5.0 targets conventional single-link 2.4/5 GHz coexistence, and v2.6.4 targets MLO fallback and restoration on the developer's test device. End-to-end iPhone transfers in MLO mode remain unverified. Use the [version and risk guide](CHANGELOG.md) before choosing a version.
